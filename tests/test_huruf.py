@@ -61,6 +61,12 @@ def test_the_marks_can_be_stripped_without_folding_the_letters():
     assert remove_diacritics("أحمد") == "أحمد"
 
 
+def test_the_extended_a_marks_are_stripped():
+    assert remove_diacritics("ب\u08f0\u08f1\u08f2") == "ب"
+    assert fold("ب\u08f0\u08f1\u08f2") == "ب"
+    assert remove_diacritics("\u08a0") == "\u08a0"
+
+
 def test_ta_marbuta_can_stay_distinct():
     assert fold("مدرسة", ta_marbuta_to_ha=False) == "مدرسة"
     assert fold("مدرسة") == "مدرسه"
